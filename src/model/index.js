@@ -1,12 +1,20 @@
 import sequelize from "../config/database.js";
-import Mercado from "./mercado/mercado.js";
+import Mercado from "./mercado/Mercado.js";
+import Setor from "./setores/setor.js";
 
-sequelize.sync ({
-    force: false,
-    alter: true
-}).then (() => {
-    console.log("Todas as tabelas foram sincronizadas com sucesso.");
+Mercado.hasMany (Setor, {
+  foreignKey: {
+    lote: "mercadoId",
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE"
+  }
 })
-export default {
-    Mercado
-}
+
+sequelize.sync({
+  force: false,
+  alter: true,
+}).then(() => {
+  console.log("Todas as tabelas foram sincronizadas com sucesso.");
+});
+
+export default Mercado;

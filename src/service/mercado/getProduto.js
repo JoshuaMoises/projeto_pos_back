@@ -1,6 +1,19 @@
-const getPrateleira = async () => {
-  const produtos = ["Arroz", "Feijão", "Macarrão"];
-  return produtos;
-};
+import model from "../../model/index.js"
 
-export default getPrateleira;
+const getPrateleira = async (id) => {
+    try {
+        const produto = await model.Produto.findAll ({
+        where: {
+            id: id
+        }
+    })
+    if (!produto) {
+        return false
+    }
+    return produto
+    } catch (error) {
+        throw new Error(error.message);
+        
+    }
+}
+export default getPrateleira
